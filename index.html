@@ -1,134 +1,91 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kahve Daveti ☕</title>
   <style>
     body {
       margin: 0;
-      padding: 0;
       height: 100vh;
-      background-color: #f5f0eb;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      background-color: #f9f6f2;
       font-family: 'Poppins', sans-serif;
       overflow: hidden;
-      transition: background-color 1s ease;
     }
 
     img {
-      width: 180px;
-      height: auto;
+      width: 120px;
       margin-bottom: 20px;
     }
 
     h1 {
       font-size: 1.8rem;
-      text-align: center;
       color: #5a3825;
-      margin-bottom: 40px;
-      font-family: "Playfair Display", serif;
+      text-align: center;
       font-weight: 600;
+      margin: 10px;
       letter-spacing: 1px;
-      transition: opacity 0.5s ease;
+      transition: all 0.3s ease;
     }
 
-    button {
-      padding: 14px 28px;
-      margin: 8px;
+    .button {
+      padding: 12px 28px;
+      margin: 10px;
+      font-size: 1.2rem;
       border: none;
       border-radius: 10px;
-      font-size: 1.2rem;
       cursor: pointer;
       transition: all 0.4s ease;
     }
 
-    #yesBtn {
-      background-color: #7b4b2a;
+    #yes {
+      background-color: #a56b46;
       color: white;
-      z-index: 2;
-      position: relative;
     }
 
-    #yesBtn:hover {
-      background-color: #5e351f;
-      transform: scale(1.05);
-    }
-
-    #noBtn {
-      background-color: #dcd3c3;
+    #no {
+      background-color: #e6ccb2;
       color: #5a3825;
-      z-index: 1;
-      position: relative;
     }
 
-    #noBtn:hover {
-      background-color: #c7b8a8;
-      transform: scale(1.05);
+    #message {
+      font-size: 1.6rem;
+      margin-top: 20px;
+      color: #5a3825;
+      font-weight: 500;
     }
 
     @keyframes grow {
-      0% {
-        transform: scale(1);
-      }
-      100% {
-        transform: scale(50);
-      }
-    }
-
-    .heart {
-      position: absolute;
-      font-size: 5rem;
-      color: #b4372f;
-      opacity: 0;
-      animation: appear 1s forwards;
-    }
-
-    @keyframes appear {
-      to {
-        opacity: 1;
-        transform: scale(1.2);
-      }
+      from { transform: scale(1); }
+      to { transform: scale(50); }
     }
   </style>
 </head>
 <body>
-  <img src="https://media.tenor.com/nZsn90X3OpYAAAAM/baby-cat-dancing-png.gif" alt="Dancing Cat">
+  <img src="https://media.tenor.com/nZsn90X3OpYAAAAM/baby-cat-dancing-png.gif" alt="Dancing Cat" />
   <h1 id="question">Bir kahve içelim mi?</h1>
-
-  <button id="yesBtn">Evet</button>
-  <button id="noBtn">Hayır</button>
+  <button id="yes" class="button">Evet</button>
+  <button id="no" class="button">Hayır</button>
+  <div id="message"></div>
 
   <script>
-    const yesBtn = document.getElementById('yesBtn');
-    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const message = document.getElementById('message');
     const question = document.getElementById('question');
     let scale = 1;
 
     yesBtn.addEventListener('click', () => {
-      question.textContent = "Pazar gününe ne dersin?";
-      yesBtn.style.backgroundColor = "#5a3825";
-      yesBtn.style.transform = "scale(1.2)";
-      noBtn.style.display = "none";
+      question.style.display = 'none';
+      yesBtn.style.display = 'none';
+      noBtn.style.display = 'none';
+      message.textContent = "Pazar gününe ne dersin?";
     });
 
     noBtn.addEventListener('click', () => {
       scale += 0.4;
-      yesBtn.style.transform = `scale(${scale})`;
-
-      if (scale >= 12) {
-        yesBtn.style.animation = 'grow 1s forwards ease-in-out';
-        noBtn.style.display = 'none';
-        question.style.opacity = '0';
-        setTimeout(() => {
-          document.body.innerHTML = '<div class="heart">💔</div>';
-          document.body.style.backgroundColor = "#000";
-        }, 1000);
-      }
-    });
-  </script>
-</body>
-</html>
+      yesBtn.styl
